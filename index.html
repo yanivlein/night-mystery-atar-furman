@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>תעלומת הלילה – תיק חקירה מס׳ 1</title>
+<meta name="claude:search" content="חוברת אינטראקטיבית בעברית בסגנון בלשי ופנטזיה לילדים בני תשע, עם חידות, כרטיסיות ומשימות בנושא הרטבת לילה. נועדה לשימוש במפגש טיפולי. עיצוב כהה עם דרקון, מבוך וזהב.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;800&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark;--bg:#1B1530;--card:#2A2147;--gold:#F2C14E;--ink:#F4EFFF;--mute:#B9AEDB;--ok:#6EE7A8;--bad:#FF8A8A}
+:root:not([data-theme="light"]){}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1B1530}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Heebo',system-ui,sans-serif;line-height:1.6;min-height:100vh}
+main{max-width:860px;margin:0 auto;padding:20px 18px 60px}
+.map{display:flex;gap:6px;justify-content:center;margin:6px 0 22px;flex-wrap:wrap}
+.node{width:34px;height:34px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;color:var(--mute);border:2px solid transparent}
+.node.on{border-color:var(--gold);color:var(--gold)}.node.done{background:var(--gold);color:#1B1530}
+h1{font-size:40px;line-height:1.15;margin:0 0 6px;color:var(--gold);font-weight:800}
+h2{font-size:30px;margin:0 0 10px;font-weight:800;color:var(--gold)}
+p{margin:0 0 14px;font-size:19px}
+.hero{font-size:72px;text-align:center;margin:10px 0}
+.panel{background:var(--card);border-radius:22px;padding:22px;margin:0 0 18px}
+.dim{color:var(--mute);font-size:16px}
+button{font-family:inherit;font-size:18px;font-weight:600;border:0;border-radius:14px;padding:12px 20px;cursor:pointer;background:var(--gold);color:#1B1530}
+button.alt{background:#3C3162;color:var(--ink)}
+button:disabled{opacity:.4;cursor:default}
+.opts{display:grid;gap:10px;margin:12px 0}
+.opt{background:#3C3162;color:var(--ink);text-align:right;font-weight:400}
+.opt.ok{background:#1E5E43}.opt.no{background:#7A2F3A}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.chip{background:#3C3162;color:var(--ink);border-radius:999px;padding:10px 16px;font-weight:400}
+.chip.sel{background:var(--gold);color:#1B1530;font-weight:600}
+input[type=text],textarea{width:100%;font-family:inherit;font-size:18px;padding:12px;border-radius:12px;border:2px solid #4B3F7A;background:#1B1530;color:var(--ink);margin:6px 0 12px}
+textarea{min-height:90px}
+input[type=range]{width:100%;accent-color:#F2C14E}
+.sortgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
+.bucket{background:#1B1530;border:2px dashed #4B3F7A;border-radius:16px;padding:12px;min-height:120px;cursor:pointer}
+.bucket h3{margin:0 0 8px;font-size:20px;color:var(--gold)}
+.bucket div.got{background:#1E5E43;border-radius:10px;padding:6px 10px;margin:6px 0;font-size:16px}
+.pool{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.msg{min-height:28px;font-weight:600}
+.keys{font-size:28px;letter-spacing:6px}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.sum dt{color:var(--gold);font-weight:600;margin-top:12px}.sum dd{margin:0;font-size:18px}
+details{margin-top:16px}summary{cursor:pointer;color:var(--gold);font-weight:600}
+@media print{.map,.row button{display:none}body{background:#fff;color:#000}.panel{background:#fff;border:1px solid #999}h1,h2,.sum dt{color:#000}}
+</style>
+</head>
+<body>
+<main>
+<div class="map" id="map"></div>
+<div id="view"></div>
+</main>
+<script>
+var S={name:'',power:'',keys:0,quiz:{},foe:'',step:'',own:{t:'',f:'',a:'',fear:''},mot:{imp:5,can:5,help:[],reward:'',aut:'',hb:[]},end:'',sortDone:{}};
+var stage=0,STAGES=8;
+var POWERS=['🧠 חכמה — פותר כל חידה','🛡️ אומץ — לא מפחד מלילות','🌿 סבלנות — מחכה ומתכונן','🌀 ערמומיות — מוצא דרכים'];
+var QUIZ=[
+{q:'בלילה הגוף מייצר פחות שתן. מי שולח הודעה למוח כשהשלפוחית מתמלאת?',o:['עצבים — שליחים קטנים בתוך הגוף','האצבעות','הלשון'],c:0,e:'נכון! עצבים שולחים הודעה אל המוח: ״השלפוחית מלאה!״'},
+{q:'ומה קורה לפעמים לילדים שמרטיבים, כשההודעה מגיעה?',o:['המוח ישן עמוק ולא שומע את ההודעה','הם עושים את זה בכוונה','הם פשוט עצלנים'],c:0,e:'נכון. זה קורה בזמן שהמוח ישן, ואין בזה אשמה של אף אחד.'},
+{q:'איזו קביעה נכונה?',o:['זה קורה לילדים רבים, גם לחכמים מאוד','זה קורה רק לתינוקות','זה קורה רק למי שלא מנסה'],c:0,e:'נכון! בבלש הזה אין ״אשמים״ — יש רק תעלומה לפתור.'}];
+var CARDS=[
+{t:'״זה לא יעבור אף פעם״',k:'מחשבה'},{t:'מתבייש',k:'רגש'},{t:'מחליף בגדים ואומר לאמא',k:'התנהגות'},
+{t:'״כולם יצחקו עליי״',k:'מחשבה'},{t:'כועס',k:'רגש'},{t:'נמנע מלישון אצל חברים',k:'התנהגות'},{t:'״אם אגיד, יכעסו עליי״',k:'מחשבה'},{t:'מסתיר את הכביסה',k:'התנהגות'}];
+var CTRL=[
+{t:'המוח ישן עמוק',k:'לא בשליטתי'},{t:'להגיד לאמא בבוקר',k:'בשליטתי'},{t:'כמה שתן הגוף מייצר בלילה',k:'לא בשליטתי'},
+{t:'ללכת לשירותים לפני השינה',k:'בשליטתי'},{t:'מה אחרים חושבים',k:'לא בשליטתי'},{t:'לשתף פעולה בתוכנית',k:'בשליטתי'},{t:'מה אומרים לעצמי על זה',k:'בשליטתי'}];
+var AUT=['שיעזרו לי','לנסות לבד','קצת וקצת'],HB=['אמא','אבא','ניצוץ','מישהו אחר'],STEPS=['לשבת דקה בשירותים לפני השינה','לספר לצוות בבוקר, בלי להתנצל','יותר מים ביום ופחות סמוך לשינה','להכין ביחד חדר מוכן ללילה','צעד אחר שהבלש ימציא'];
+var HELP=['אמא ואבא כצוות','שעון מעורר או חיישן','לשתות פחות בערב','מדבקות על שיתוף פעולה, לא על יובש','שזה יישאר סוד','לא יודע'];
+function e(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function who(){return S.name||'הבלש'}
+function mapHtml(){var h='';for(var i=0;i<STAGES;i++)h+='<div class="node '+(i<stage?'done':i==stage?'on':'')+'">'+(i<stage?'✓':i+1)+'</div>';document.getElementById('map').innerHTML=h}
+function go(n){stage=n;render();window.scrollTo(0,0)}
+function nav(prev,next,dis){return '<div class="row">'+(prev?'<button class="alt" data-go="'+(stage-1)+'">→ חזרה</button>':'')+(next?'<button data-go="'+(stage+1)+'"'+(dis?' disabled id="nx"':'')+'>'+next+' ←</button>':'')+'</div>'}
+function sortStage(items,buckets,key,title,intro){
+ var h='<h2>'+title+'</h2><p>'+intro+'</p><div class="panel"><div class="dim">לוחצים על כרטיס ואז על הקופסה המתאימה</div><div class="pool" id="pool">';
+ items.forEach(function(it,i){if(!S.sortDone[key+i])h+='<button class="chip" data-card="'+i+'">'+it.t+'</button>'});
+ h+='</div><div class="msg" id="msg"></div><div class="sortgrid">';
+ buckets.forEach(function(b){h+='<div class="bucket" data-bucket="'+b+'"><h3>'+b+'</h3>';items.forEach(function(it,i){if(S.sortDone[key+i]&&it.k==b)h+='<div class="got">'+it.t+'</div>'});h+='</div>'});
+ return h+'</div></div>'}
+var sel=-1;
+function render(){mapHtml();var v=document.getElementById('view'),h='';sel=-1;
+ if(stage==0){h='<div class="hero">🐉🔍</div><h1>תעלומת הלילה</h1><p class="dim">תיק חקירה מס׳ 1 · סודי ביותר</p><div class="panel"><p>במבוך הלילה, מתחת לעיר, חי מסדר סודי של בלשים. הם פותרים תעלומות שאף אחד לא הצליח לפתור.</p><p>יום אחד הגיעה אליהם תעלומה חדשה: בכל בוקר מישהו מגלה שהמצעים רטובים, ואף אחד לא יודע למה. הבלשים אומרים: ״כדי לפתור תעלומה צריך חוקר עם מוח חד וכוחות מיוחדים.״ במסדר מחכה לך דרקון קטן ושמו ניצוץ, והוא יעזור לך בדרך. ואתה לא לבד: ההורים הם חלק מהצוות.</p></div><div class="panel"><p><b>איך קוראים לבלש?</b></p><input type="text" id="nm" maxlength="20" placeholder="שם הבלש" value="'+e(S.name)+'"><p><b>איזה כוח מיוחד יש לו?</b></p><div class="chips">'+POWERS.map(function(p,i){return '<button class="chip'+(S.power==p?' sel':'')+'" data-power="'+i+'">'+p+'</button>'}).join('')+'</div></div>'+'<div class="panel"><p><b>איך נקרא לתעלומה שלנו?</b> <span class="dim">(אפשר שם מצחיק)</span></p><input type="text" id="fo" maxlength="30" value="'+e(S.foe)+'"></div>'+nav(0,'לתוך המבוך',!S.power)}
+ if(stage==1){h='<h2>חדר המנגנונים</h2><p>'+e(who())+' ו־ניצוץ נכנסים לחדר גדול עם צינורות, גלגלים ומנורות. כאן מסתתרים הסודות של הגוף בזמן שינה. כל תשובה נכונה נותנת מפתח, ושלושה מפתחות פותחים את הדלת.</p><div class="keys">'+'🗝️'.repeat(S.keys)+'<span class="dim">'+'·'.repeat(3-S.keys)+'</span></div><div class="panel dim">🎈 ניסוי לשולחן: ממלאים בלון במים בעדינות. ככל שהוא מתמלא הוא נמתח, וכך גם השלפוחית. הגוף שולח איתות ואפשר ללמוד להקשיב לו, ואפשר גם לבנות הרגל חדש שעוזר גם כשהאיתות חלש.</div>';
+  QUIZ.forEach(function(q,i){h+='<div class="panel"><p><b>חידה '+(i+1)+':</b> '+q.q+'</p><div class="opts">'+q.o.map(function(o,j){var st=S.quiz[i];var cl='opt'+(st!=null&&j==q.c?' ok':'')+(st===j&&j!=q.c?' no':'');return '<button class="'+cl+'" data-q="'+i+'" data-o="'+j+'">'+o+'</button>'}).join('')+'</div><div class="msg">'+(S.quiz[i]!=null&&S.quiz[i]!==q.c?'ממש קרוב. נסה שוב.':S.quiz[i]===q.c?q.e:'')+'</div></div>'});
+  h+=nav(1,'הדלת נפתחת',S.keys<3)}
+ if(stage==2){h=sortStage(CARDS,['מחשבה','רגש','התנהגות'],'c','כרטיסיות הרמזים','על הקירות תלויים כרטיסים עם רמזים. לכל רמז יש סוג: מה חושבים, מה מרגישים או מה עושים. עזור לבלש למיין.');
+  h+='<div class="panel"><p><b>והפעם הרמז הכי חשוב:</b> כש־'+e(who())+' מתעורר בבוקר והמצעים רטובים,</p><label>מה הוא חושב?</label><input type="text" id="o1" value="'+e(S.own.t)+'"><label>מה הוא מרגיש?</label><input type="text" id="o2" value="'+e(S.own.f)+'"><label>מה הוא עושה?</label><input type="text" id="o3" value="'+e(S.own.a)+'"><label>ממה הוא חושש שיקרה אם יגיד שהתעורר רטוב?</label><input type="text" id="o4" value="'+e(S.own.fear)+'"></div>'+nav(1,'למסדרון הבא')}
+ if(stage==3){h=sortStage(CTRL,['בשליטתי','לא בשליטתי'],'k','שער הכוחות','דרקון ענק חוסם את הדרך ושואל: ״מה בשליטת הבלש ומה לא?״ רק מי שיודע ילמד איך להשתמש בכוח שלו.')+nav(1,'לחדר הקסם')}
+ if(stage==4){h='<h2>חדר הקסם</h2><p>במרכז החדר עומדת אבן קסמים שמגשימה משאלה. אבל היא שואלת קודם שאלות על '+e(who())+':</p><div class="panel"><p>כמה חשוב ל־'+e(who())+' לפתור את התעלומה? <b id="v1">'+S.mot.imp+'</b> מתוך 10</p><input type="range" min="0" max="10" id="r1" value="'+S.mot.imp+'"><p>כמה הוא מאמין שאפשר לפתור אותה? <b id="v2">'+S.mot.can+'</b> מתוך 10</p><input type="range" min="0" max="10" id="r2" value="'+S.mot.can+'"></div><div class="panel"><p>מה היה עוזר לבלש? אפשר לבחור כמה</p><div class="chips">'+HELP.map(function(x,i){return '<button class="chip'+(S.mot.help.indexOf(x)>-1?' sel':'')+'" data-help="'+i+'">'+x+'</button>'}).join('')+'</div><p>ואם התעלומה תיפתר, מה יעשה '+e(who())+' אחרת?</p><input type="text" id="rw" value="'+e(S.mot.reward)+'"></div><div class="panel"><p>כשקשה לבלש, מה הוא מעדיף?</p><div class="chips">'+AUT.map(function(x,i){return '<button class="chip'+(S.mot.aut==x?' sel':'')+'" data-aut="'+i+'">'+x+'</button>'}).join('')+'</div><p>מי נמל המבטחים של הבלש, אל מי הוא חוזר כשלא הולך? אפשר לבחור כמה</p><div class="chips">'+HB.map(function(x,i){return '<button class="chip'+(S.mot.hb.indexOf(x)>-1?' sel':'')+'" data-hb="'+i+'">'+x+'</button>'}).join('')+'</div></div>'+nav(1,'למפת הצעדים')}
+ if(stage==5){h='<h2>מפת הצעדים הקטנים</h2><p>מסדר הבלשים מלמד שני כוחות: להקשיב לאיתותי הגוף, ולבנות הרגל טוב שעוזר גם כשהגוף שותק. אין צורך לנצח הכול בבת אחת. הצוות יתחיל בצעד אחד קטן, וגם יחגוג שיתוף פעולה, לא רק לילה יבש.</p><div class="panel"><p>איזה צעד קטן '+e(who())+' מוכן לנסות ראשון?</p><div class="chips">'+STEPS.map(function(x,i){return '<button class="chip'+(S.step==x?' sel':'')+'" data-step="'+i+'">'+x+'</button>'}).join('')+'</div></div>'+nav(1,'לפרק האחרון')}
+ if(stage==6){h='<h2>הפרק שעוד לא נכתב</h2><p>'+e(who())+' ו־ניצוץ עומדים מול דלת אחרונה. מאחוריה ממתין הפתרון, אבל איש אינו יודע מה יש שם. את הסוף יכתוב מי שיודע הכי טוב: אתה.</p><div class="panel"><textarea id="en" placeholder="מה קורה אחרי שהדלת נפתחת?">'+e(S.end)+'</textarea></div>'+nav(1,'סגירת התיק')}
+ if(stage==7){h='<div class="hero">📜</div><h2>התיק נסגר, וממשיכים בחקירה</h2><div class="panel sum"><dl><dt>הבלש</dt><dd>'+e(who())+' · '+e(S.power||'—')+'</dd><dt>שם התעלומה</dt><dd>'+e(S.foe||'—')+'</dd><dt>מפתחות שנאספו</dt><dd>'+S.keys+' מתוך 3</dd><dt>כשמתעורר רטוב: חושב / מרגיש / עושה</dt><dd>'+e(S.own.t||'—')+' / '+e(S.own.f||'—')+' / '+e(S.own.a||'—')+'</dd><dt>החשש אם יגיד שהתעורר רטוב</dt><dd>'+e(S.own.fear||'—')+'</dd><dt>חשיבות / אמונה ביכולת</dt><dd>'+S.mot.imp+' / '+S.mot.can+'</dd><dt>מה יעזור</dt><dd>'+(S.mot.help.join(', ')||'—')+'</dd><dt>מה ישתנה אם יפתר</dt><dd>'+e(S.mot.reward||'—')+'</dd><dt>כשקשה מעדיף / נמל מבטחים</dt><dd>'+e(S.mot.aut||'—')+' / '+(S.mot.hb.join(', ')||'—')+'</dd><dt>צעד ראשון שבחר</dt><dd>'+e(S.step||'—')+'</dd><dt>הסוף שכתב</dt><dd>'+e(S.end||'—')+'</dd></dl></div><details class="panel"><summary>לבוגרים בלבד: עקרונות והצעות לשיחה</summary><p class="dim">עקרונות מותאמים להרטבה מתוך הרצאתה של פרופ׳ אסתר כהן על טיפול התקשרותי אינטגרטיבי באנקופרסיס. זו התאמה ולא פרוטוקול.</p><p>• <b>ברית עם ההורים:</b> הם סוכני השינוי. קבלה, ללא שיפוטיות, אופטימיות והסכמה על מטרות ודרכים. הבעיה מנוסחת כלמידה שהסתבכה, ואין אשמים.<br>• <b>מהקל לכבד:</b> קודם הערכה רפואית ופסיכו-אדוקציה (כולל עצירות), אחר כך הרגל והתנהגות, ורק אחר כך רגשות ויחסים.<br>• <b>שני מנגנונים:</b> הקשבה לאיתותי הגוף והרגל קבוע שלא תלוי באיתות. המטרה היא שיתוף פעולה ולא מצעים יבשים, והחיזוק הוא על שיתוף הפעולה.<br>• <b>צעדים קטנים</b> בלי התנגדות, ותוצאות טבעיות במקום עונשים.<br>• <b>חרדה ובושה:</b> פחד מכעס, הסתרה, העמדת פנים של חוסר אכפתיות. כדאי לעודד אמון שאפשר לסמוך על הקבלה של ההורים גם כשלא מצליחים.<br>• <b>תלות ועצמאות:</b> ילד שקשה לו לבקש עזרה בלי לחוש שהוא מאבד עצמאות. זה מתחבר לשיח הפרטיות בבית. מומלץ לא להיכנס למאבק כוח.<br>• <b>הורים:</b> מנטליזציה, חוויה מתקנת, הנאה משותפת מחוץ לנושא ו״נמל מבטחים״ ברגעי כישלון.</p><p>• מה הפער בין ״חשוב״ ל״אפשרי״ אומר?<br>• מה אומר הסוף שכתב על התקווה שלו?<br>• מה אפשר ללמוד מהשם שנתן לתעלומה?</p></details><div class="row"><button class="alt" onclick="window.print()">הדפסה</button><button class="alt" data-go="0">מההתחלה</button></div>'.replace('onclick="window.print()"','disabled style="display:none"')}
+ v.innerHTML=h;bind()}
+function bind(){
+ var fo=document.getElementById('fo');if(fo)fo.oninput=function(){S.foe=fo.value.trim()};var nm=document.getElementById('nm');if(nm)nm.oninput=function(){S.name=nm.value.trim()};
+ [['o1','t'],['o2','f'],['o3','a'],['o4','fear']].forEach(function(p){var el=document.getElementById(p[0]);if(el)el.oninput=function(){S.own[p[1]]=el.value}});
+ var rw=document.getElementById('rw');if(rw)rw.oninput=function(){S.mot.reward=rw.value};
+ var en=document.getElementById('en');if(en)en.oninput=function(){S.end=en.value};
+ [['r1','v1','imp'],['r2','v2','can']].forEach(function(p){var el=document.getElementById(p[0]);if(el)el.oninput=function(){S.mot[p[2]]=+el.value;document.getElementById(p[1]).textContent=el.value}});
+}
+document.addEventListener('click',function(ev){
+ var t=ev.target.closest('button,.bucket');if(!t)return;var d=t.dataset;
+ if(d.go!=null){go(+d.go);return}
+ if(d.power!=null){S.power=POWERS[+d.power];S.name=(document.getElementById('nm')||{value:S.name}).value.trim();render();return}
+ if(d.q!=null){var q=+d.q,o=+d.o;if(S.quiz[q]===QUIZ[q].c)return;S.quiz[q]=o;if(o==QUIZ[q].c)S.keys++;render();return}
+ if(d.help!=null){var x=HELP[+d.help],i=S.mot.help.indexOf(x);if(i>-1)S.mot.help.splice(i,1);else S.mot.help.push(x);render();return}
+ if(d.step!=null){S.step=STEPS[+d.step];render();return}
+ if(d.aut!=null){S.mot.aut=AUT[+d.aut];render();return}
+ if(d.hb!=null){var y=HB[+d.hb],j=S.mot.hb.indexOf(y);if(j>-1)S.mot.hb.splice(j,1);else S.mot.hb.push(y);render();return}
+ if(d.card!=null){sel=+d.card;document.querySelectorAll('[data-card]').forEach(function(b){b.classList.toggle('sel',b===t)});return}
+ if(d.bucket&&sel>-1){var items=stage==2?CARDS:CTRL,key=stage==2?'c':'k',it=items[sel],m=document.getElementById('msg');
+  if(it.k==d.bucket){S.sortDone[key+sel]=1;sel=-1;render()}else{m.textContent='לא בדיוק. נסה קופסה אחרת.'}}
+});
+render();
+</script>
+</body>
+</html>

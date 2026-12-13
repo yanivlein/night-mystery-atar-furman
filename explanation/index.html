@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>תעלומת הלילה: הבסיס התיאורטי</title>
+<meta name="claude:search" content="מצגת HTML קצרה בעברית שמסכמת את הבסיס התיאורטי של חוברת טיפולית אינטראקטיבית לילדים בנושא הרטבת לילה. השקופיות ממפות כל תחנה בחוברת לעיקרון מטיפול קוגניטיבי-התנהגותי, מציגות פרוטוקולים מבוססי מחקר והנחיות קליניות, ומציעות שיפורים. עיצוב לילי כהה בסגול עמוק וזהב, עם ניווט בחצים.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1C1633;--panel:#2A2249;--line:#41366B;--gold:#F2C14E;--mint:#7FE3B0;--ink:#F3EEFF;--mute:#BDB2DD}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Heebo,"Segoe UI",Arial,sans-serif;overflow:hidden}
+h1,h2,h3{margin:0;line-height:1.1;font-weight:800}
+h1{font-size:clamp(34px,5.4vw,52px);color:var(--gold)}
+h2{font-size:clamp(26px,3.6vw,38px);color:var(--gold);margin-bottom:14px;max-width:30ch}
+h3{font-size:19px;color:var(--ink);margin-bottom:4px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:var(--mint)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<style>
+.deck{display:flex;height:calc(100dvh - 64px);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;padding:clamp(20px,4vw,48px) clamp(16px,5vw,64px)}
+.in{max-width:1100px;margin:0 auto}
+.lede{font-size:19px;color:var(--mute)}
+.tag{display:inline-block;font-size:14px;color:var(--mute);margin-bottom:10px}
+.mark{color:var(--mint);font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-top:16px}
+.card{background:var(--panel);border-radius:16px;padding:16px 18px}
+.card p{font-size:16px;margin:0 0 6px}
+.card .in-book{font-size:15px;color:var(--mint);margin:0}
+.num{font-size:30px;font-weight:800;color:var(--gold);line-height:1}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:16px}
+th{text-align:start;color:var(--mute);font-weight:600;font-size:14px;padding:8px 10px;border-bottom:2px solid var(--line)}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{color:var(--gold);font-weight:600;white-space:nowrap}
+.note{font-size:15px;color:var(--mute);border-inline-start:3px solid var(--gold);padding-inline-start:12px;margin-top:16px}
+.src{columns:2 340px;column-gap:28px;font-size:14px;padding:0;margin:8px 0 0;list-style:none}
+.src li{break-inside:avoid;margin-bottom:9px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0;white-space:normal}.stack td::before{content:attr(data-l)": ";color:var(--mute);font-weight:400}}
+</style>
+
+<main class="deck" id="deck">
+
+<!-- 1 -->
+<style>
+.cover{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center;min-height:100%}
+.cover svg{width:100%;max-height:62vh}
+@media(max-width:760px){.cover{grid-template-columns:1fr}.cover svg{max-height:34vh}}
+</style>
+<section class="slide"><div class="in cover">
+<div>
+<span class="tag">סיכום תיאורטי · חוברת לילד בן 9</span>
+<h1>תעלומת הלילה: על מה החוברת נשענת</h1>
+<p class="lede" style="margin-top:16px">מה החוברת משרתת, אילו עקרונות של טיפול קוגניטיבי-התנהגותי (CBT) פועלים בה, ואילו פרוטוקולים מבוססי מחקר להרטבת לילה עומדים מאחוריה.</p>
+<p style="font-size:15px;color:var(--mute)">מעבר בין שקופיות: החצים במקלדת או הכפתורים למטה.</p>
+</div>
+<svg viewBox="0 0 400 400" role="img" aria-label="ירח מעל מבוך, וזכוכית מגדלת">
+<circle cx="300" cy="90" r="46" fill="#F2C14E"/><circle cx="322" cy="76" r="42" fill="#1C1633"/>
+<g fill="none" stroke="#41366B" stroke-width="14" stroke-linecap="round">
+<path d="M40 380V170h300v210"/><path d="M90 380V220h200v110H140"/><path d="M140 280h100"/></g>
+<g fill="#F3EEFF"><circle cx="70" cy="60" r="3"/><circle cx="160" cy="34" r="2"/><circle cx="215" cy="110" r="2.5"/><circle cx="30" cy="130" r="2"/></g>
+<circle cx="205" cy="250" r="62" fill="#2A2249" stroke="#F2C14E" stroke-width="14"/>
+<path d="M250 297l62 62" stroke="#F2C14E" stroke-width="22" stroke-linecap="round"/>
+<path d="M178 232a32 32 0 0 1 36-14" fill="none" stroke="#7FE3B0" stroke-width="7" stroke-linecap="round"/>
+</svg>
+</div></section>
+
+<!-- 2 -->
+<section class="slide"><div class="in">
+<h2>החוברת היא כלי פתיחה: מנרמלת, מעריכה ובונה ברית לפני הטיפול הפעיל</h2>
+<p class="lede">מסע בלשי בן 8 תחנות. הילד הוא החוקר, ההרטבה היא התעלומה, וההורים חלק מהצוות.</p>
+<div class="cards">
+<div class="card"><div class="num">1</div><h3>פסיכו-אדוקציה</h3><p>מסבירה בשפה של ילד מה קורה בגוף בלילה, ומורידה אשמה: "בבלש הזה אין אשמים".</p></div>
+<div class="card"><div class="num">2</div><h3>הערכה דרך משחק</h3><p>אוספת מחשבות, רגשות והתנהגויות סביב ההרטבה, את החשש מתגובת ההורים, את רמת המוטיבציה ואת נמל המבטחים.</p></div>
+<div class="card"><div class="num">3</div><h3>מטרה וצעד ראשון</h3><p>הילד בוחר בעצמו צעד קטן אחד, ומה יעזור לו בדרך.</p></div>
+<div class="card"><div class="num">4</div><h3>חומר למטפל</h3><p>דף "התיק נסגר" מרכז את כל התשובות. מתחתיו יש עקרונות ושאלות לשיחה עם ההורים.</p></div>
+</div>
+</div></section>
+
+<!-- 3 -->
+<section class="slide"><div class="in">
+<h2>מתחנה לעיקרון (1 מתוך 2)</h2>
+<table class="stack">
+<thead><tr><th>תחנה</th><th>מה הילד עושה</th><th>העיקרון שמאחורי</th></tr></thead>
+<tbody>
+<tr><td data-l="תחנה">פתיחה</td><td data-l="מה הילד עושה">בוחר שם בלש, כוח מיוחד ושם לתעלומה</td><td data-l="העיקרון">אקסטרנליזציה: ההרטבה היא "תעלומה" מחוץ לילד. הכוח המיוחד פותח שיחה על חוזקות.</td></tr>
+<tr><td data-l="תחנה">חדר המנגנונים</td><td data-l="מה הילד עושה">פותר 3 חידות על הגוף בשינה ועושה ניסוי בלון</td><td data-l="העיקרון">פסיכו-אדוקציה ונרמול. ההסבר תואם את המודל המקובל: הרבה שתן בלילה, שלפוחית פעלתנית וקושי להתעורר.</td></tr>
+<tr><td data-l="תחנה">כרטיסיות הרמזים</td><td data-l="מה הילד עושה">ממיין רמזים למחשבה, רגש והתנהגות, וממלא את שלו</td><td data-l="העיקרון">המשולש הקוגניטיבי. זיהוי מחשבות אוטומטיות ("כולם יצחקו עליי"), בושה והסתרה.</td></tr>
+<tr><td data-l="תחנה">שער הכוחות</td><td data-l="מה הילד עושה">ממיין מה בשליטתו ומה לא</td><td data-l="העיקרון">מפריד בין הגוף לבחירה: מוריד אשמה ("המוח ישן עמוק") ומעלה מסוגלות ("להגיד לאמא בבוקר").</td></tr>
+</tbody></table>
+</div></section>
+
+<!-- 4 -->
+<section class="slide"><div class="in">
+<h2>מתחנה לעיקרון (2 מתוך 2)</h2>
+<table class="stack">
+<thead><tr><th>תחנה</th><th>מה הילד עושה</th><th>העיקרון שמאחורי</th></tr></thead>
+<tbody>
+<tr><td data-l="תחנה">חדר הקסם</td><td data-l="מה הילד עושה">מדרג מ-0 עד 10 כמה זה חשוב לו וכמה הוא מאמין שאפשר, ובוחר מה יעזור</td><td data-l="העיקרון">ראיון מוטיבציוני: סרגל חשיבות וביטחון, ושאלה על העתיד הרצוי ("מה תעשה אחרת?").</td></tr>
+<tr><td data-l="תחנה">חדר הקסם, המשך</td><td data-l="מה הילד עושה">בוחר בין "שיעזרו לי" ל"לנסות לבד", ובוחר נמל מבטחים</td><td data-l="העיקרון">אוטונומיה מול תלות, ונמל מבטחים מתורת ההתקשרות.</td></tr>
+<tr><td data-l="תחנה">מפת הצעדים</td><td data-l="מה הילד עושה">בוחר צעד קטן אחד</td><td data-l="העיקרון">שינוי מדורג. הרגלי אורותרפיה (ריקון לפני השינה, שתייה במשך היום). חגיגה של שיתוף הפעולה ולא של היובש.</td></tr>
+<tr><td data-l="תחנה">הפרק שלא נכתב · סגירת התיק</td><td data-l="מה הילד עושה">כותב סוף לסיפור ומקבל דף סיכום</td><td data-l="העיקרון">סיפור חלופי ותקווה. ניסוח משותף של הבעיה שמוביל לשיחה עם ההורים.</td></tr>
+</tbody></table>
+</div></section>
+
+<!-- 5 -->
+<section class="slide"><div class="in">
+<h2>שבעה עקרונות CBT שהחוברת מפעילה</h2>
+<div class="cards">
+<div class="card"><h3>פסיכו-אדוקציה ונרמול</h3><p>מידע מדויק מפרק אשמה ובושה. זה גם הצעד הראשון בכל ההנחיות הרפואיות.</p></div>
+<div class="card"><h3>המודל הקוגניטיבי</h3><p>מחשבה, רגש והתנהגות משפיעים זה על זה. הילד לומד להפריד ביניהם.</p></div>
+<div class="card"><h3>חקירה משותפת</h3><p>אמפיריציזם שיתופי וגילוי מודרך: הילד חוקר יחד עם המטפל ולא מקבל תשובות מוכנות. הבלש מגלם את זה.</p></div>
+<div class="card"><h3>שליטה ומסוגלות</h3><p>להבחין בין מה שבידיי למה שלא, כדי להפסיק להאשים ולהתחיל לפעול.</p></div>
+<div class="card"><h3>צעדים מדורגים</h3><p>מטרה אחת קטנה ובת-ביצוע, במקום "לנצח הכול בבת אחת".</p></div>
+<div class="card"><h3>חיזוק חיובי</h3><p>על התנהגות שבשליטת הילד, לא על התוצאה. לילה יבש אינו בשליטתו.</p></div>
+<div class="card"><h3>מעורבות הורים</h3><p>ההורים בצוות ושותפים לתוכנית. החוברת חוזרת על זה כבר בפתיחה.</p></div>
+</div>
+</div></section>
+
+<!-- 6 -->
+<section class="slide"><div class="in">
+<h2>הפרוטוקולים המוכחים, ומה מהם כבר נמצא בחוברת</h2>
+<div class="cards">
+<div class="card"><h3>אורותרפיה בסיסית</h3><p>ICCS 2020: הרגלי שתייה והטלה, וטיפול קודם בעצירות ובהרטבת יום. טיפול פעיל מומלץ מגיל 6.</p><p class="in-book">בחוברת: "לשבת דקה בשירותים", "יותר מים ביום ופחות לפני השינה".</p></div>
+<div class="card"><h3>אזעקת הרטבה</h3><p>קו טיפול ראשון לצד דסמופרסין. סקירת Cochrane מ-2020 כללה 74 מחקרים ו-5,983 ילדים.</p><p class="in-book">בחוברת: רק כאפשרות ("שעון מעורר או חיישן").</p></div>
+<div class="card"><h3>Dry Bed Training</h3><p>Azrin, Sneed ו-Foxx, 1974: אזעקה, השכמות, תרגול חיובי בלילה, אימון שמירה, החלפת מצעים עצמית ומוטיבציה חברתית.</p><p class="in-book">בחוברת: "להכין ביחד חדר מוכן ללילה".</p></div>
+<div class="card"><h3>Full Spectrum Home Training</h3><p>Houts: אזעקה, אימון ניקיון, אימון שמירה ו-overlearning. התוכנית מבוססת על חוזה בין ההורים לילד.</p><p class="in-book">בחוברת: הצוות המשפחתי והבחירה המשותפת בצעד.</p></div>
+<div class="card"><h3>NICE CG111</h3><p>ההרטבה אינה אשמת הילד, ואין להעניש. מתגמלים התנהגות מוסכמת ולא לילות יבשים.</p><p class="in-book">בחוברת: "מדבקות על שיתוף פעולה, לא על יובש".</p></div>
+</div>
+<p class="note">Cochrane: תוכנית מורכבת שכוללת אזעקה עדיפה על היעדר טיפול. אזעקה לבדה עדיפה על Dry Bed Training לבדו, ושילוב של השניים עשוי להפחית חזרה של ההרטבה.</p>
+</div></section>
+
+<!-- 7 -->
+<section class="slide"><div class="in">
+<h2>לצד CBT פועלות בחוברת ארבע גישות משלימות</h2>
+<div class="cards">
+<div class="card"><h3>אקסטרנליזציה</h3><p>טיפול נרטיבי (White ו-Epston): הבעיה היא הבעיה, לא הילד. White עבד כך עם אנקופרזיס ("Sneaky Poo"). גם פרוטוקול CBT כמו "Talking Back to OCD" של March אימץ את הרעיון.</p><p class="in-book">בחוברת: שם לתעלומה, הבלש מול התעלומה.</p></div>
+<div class="card"><h3>ראיון מוטיבציוני</h3><p>סרגלי חשיבות וביטחון מ-0 עד 10, ושאלות המשך על הפער ביניהם.</p><p class="in-book">בחוברת: חדר הקסם, והשאלה למבוגרים על הפער בין "חשוב" ל"אפשרי".</p></div>
+<div class="card"><h3>התקשרות</h3><p>בסיס בטוח ונמל מבטחים (Bowlby, ומודל Circle of Security).</p><p class="in-book">בחוברת: "מי נמל המבטחים של הבלש?"</p></div>
+<div class="card"><h3>טיפול התקשרותי אינטגרטיבי בהורות</h3><p>פרופ' אסתר כהן: ההורה הוא סוכן השינוי העיקרי, והעבודה מתמקדת ביחסים עם הילד.</p><p class="in-book">בחוברת: הנספח למבוגרים, ברית עם ההורים וחוויה מתקנת.</p></div>
+</div>
+<p class="note">גם ההנחיות האירופיות (EAU-ESPU 2020) ממליצות לשים את הילד והמשפחה בעמדת שליטה ולשתף אותם לאורך כל הטיפול.</p>
+</div></section>
+
+<!-- 8 -->
+<style>.site td:last-child a{color:var(--mint)}</style>
+<section class="slide"><div class="in">
+<h2>מה באתר הפרקטיקום מתחבר לחוברת</h2>
+<p class="lede">באתר אין דף בעיה להרטבה או להפרעות הפרשה, כך שהחוברת משלימה חוסר. החומרים הכלליים באתר מתאימים כמעט לכל תחנה.</p>
+<table class="stack site">
+<thead><tr><th>תחנה בחוברת</th><th>חומר מקביל באתר</th></tr></thead>
+<tbody>
+<tr><td data-l="בחוברת">פתיחה ושם לתעלומה</td><td data-l="באתר">העמוד "My OCD" (FCBT-OCD), שגם בו נותנים שם לבעיה; כרטיסיות חוזקות; דמויות נייר להיכרות עם הבעיה (לשנות באמת).</td></tr>
+<tr><td data-l="בחוברת">חדר המנגנונים</td><td data-l="באתר">המושג "פסיכואדוקציה"; "רמזי גוף" ו"צפרדע גוף", שמתרגלים הקשבה לאיתותי הגוף.</td></tr>
+<tr><td data-l="בחוברת">כרטיסיות הרמזים</td><td data-l="באתר">"שלושת חלקי הרגש" (UP); המשולש בחוברת TF-CBT; טבלת "מיץ, פיץ ושפיץ" (מודל אמ"ת); "התנהגות רגשית" ו<a href="https://child-practicum-materials.pages.dev/concepts/avoidance-cycle/">"מעגל ההימנעות"</a>, שמסבירים הסתרה והימנעות מלינה אצל חברים.</td></tr>
+<tr><td data-l="בחוברת">הבלש עצמו</td><td data-l="באתר"><a href="https://child-practicum-materials.pages.dev/concepts/detective-thinking/">"חשיבה בלשית"</a> (UP-A): טופס 5.1, דפים 5.2 ו-5.3, ו"מלכודות חשיבה". זה ההמשך הטבעי של המסע.</td></tr>
+<tr><td data-l="בחוברת">חדר הקסם</td><td data-l="באתר">המושג "ריאיון מוטיבציוני"; "לשקול את האפשרויות שלי" (1.2); "מאזן החלטות בהדרכת הורים"; "סולמות הדירוג" (החתול המתמודד).</td></tr>
+<tr><td data-l="בחוברת">נמל מבטחים והורים</td><td data-l="באתר">PACE; "שבר ותיקון"; הורות קשובה; Pollak – חמלה עצמית להורים; "מחוות פיוס" כהנאה משותפת שאינה פרס.</td></tr>
+<tr><td data-l="בחוברת">מפת הצעדים</td><td data-l="באתר">לוח כוכבים; טבלת תגמולים; משימות STIC; המושג "תגמולים וחיזוק"; "חוברת ניטור עצמי".</td></tr>
+<tr><td data-l="בחוברת">סגירת התיק</td><td data-l="באתר">"סיפור הקוסמת" לסיום; "העתיד המופלא שלך" (TF-CBT); "להפוך למטפל של עצמי" (8.3).</td></tr>
+</tbody></table>
+<p class="note">המיפוי מבוסס על עמוד הבית של האתר: שמות הפריטים והגדרות המושגים, בלי תוכן הקבצים עצמם.</p>
+</div></section>
+
+<!-- 9 -->
+<section class="slide"><div class="in">
+<h2>שש הצעות לחיזוק החוברת</h2>
+<div class="cards">
+<div class="card"><h3>מחשבה חלופית</h3><p>החוברת מזהה מחשבות אבל לא בודקת אותן. אפשר להוסיף תחנת "חשיבה בלשית" כמו באתר, ל"כולם יצחקו עליי".</p></div>
+<div class="card"><h3>יומן בלש</h3><p>ICCS ממליצה על יומן שתייה והטלה בהערכה. זו משימת בית טבעית לבלש, ו"חוברת ניטור עצמי" מהאתר יכולה לשמש בסיס.</p></div>
+<div class="card"><h3>חיבור לשלב הבא</h3><p>הרכיב היעיל ביותר (אזעקה או FSHT) מופיע רק כבחירה. כדאי לסמן אותו כהמשך, אחרי בירור רפואי.</p></div>
+<div class="card"><h3>סינון פסיכולוגי</h3><p>לפי ICCS, ל-20% עד 30% מהילדים עם הרטבת לילה יש גם הפרעה נפשית. מומלץ סינון קצר לכל ילד, למשל בכלי ההערכה שבאתר.</p></div>
+<div class="card"><h3>"שזה יישאר סוד"</h3><p>הבחירה הזו ברשימת העזרה היא פתח לשיחה על בושה, ולא רק סימון.</p></div>
+<div class="card"><h3>הערה טכנית</h3><p>כפתור ההדפסה מוסתר בקוד, ואין שמירה. הסיכום נמחק ברענון הדף.</p></div>
+</div>
+</div></section>
+
+<!-- 10 -->
+<section class="slide"><div class="in">
+<h2>מקורות</h2>
+<ul class="src">
+<li>Nevéus et al. (2020). Management and treatment of nocturnal enuresis: ICCS update. <i>J Pediatr Urol</i>, 16(1), 10–19. <a href="https://pubmed.ncbi.nlm.nih.gov/32278657/">PubMed</a></li>
+<li>Nevéus (2022). Problems with enuresis management: a personal view. <i>Front Pediatr</i>. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9671946">PMC</a></li>
+<li>von Gontard et al. Psychological and psychiatric issues in enuresis and urinary incontinence: revised ICCS document. <a href="https://www.urotoday.com/recent-abstracts/pelvic-health-reconstruction/urinary-incontinence/169687-psychological-and-psychiatric-issues-in-enuresis-and-urinary-incontinence-a-revised-and-updated-document-of-the-international-childrens-continence-society-iccs.html">תקציר</a></li>
+<li>NICE (2010, עודכן). Bedwetting in under 19s (CG111). <a href="https://www.nice.org.uk/guidance/CG111/chapter/key-priorities-for-implementation">NICE</a></li>
+<li>Tekgül et al. (2020). Practical recommendations of the EAU-ESPU guidelines committee for monosymptomatic enuresis. <i>Neurourol Urodyn</i>, 39(2), 489–497. <a href="https://doi.org/10.1002/nau.24239">DOI</a></li>
+<li>Caldwell et al. (2020). Alarm interventions for nocturnal enuresis in children. <i>Cochrane</i>, CD002911. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7197139">PMC</a></li>
+<li>Glazener, Evans &amp; Peto (2004). Complex behavioural and educational interventions for nocturnal enuresis in children. <i>Cochrane</i>, CD004668. <a href="https://pubmed.ncbi.nlm.nih.gov/14974076/">PubMed</a></li>
+<li>Azrin, Sneed &amp; Foxx (1974). Dry-bed training: rapid elimination of childhood enuresis. <i>Behav Res Ther</i>, 12, 147–156. <a href="https://search.pedro.org.au/search-results/record-detail/14726">PEDro</a></li>
+<li>Houts, Peterson &amp; Whelan (1986). Prevention of relapse in full-spectrum home training. <i>Behavior Therapy</i>, 17(4), 462–469. <a href="https://digitalcommons.memphis.edu/facpubs/8418">רשומה</a></li>
+<li>Friedberg &amp; McClure (2015). <i>Clinical Practice of Cognitive Therapy with Children and Adolescents</i> (2nd ed.). Guilford. <a href="https://www.guilford.com/books/Clinical-Practice-Cognitive-Therapy-Children-Adolescents/Friedberg-McClure/9781462535873/contents">תוכן</a></li>
+<li>Stallard (2022). Evidence-based practice in cognitive-behavioural therapy. <i>Arch Dis Child</i>, 107, 109. <a href="https://adc.bmj.com/content/archdischild/107/2/109.full.pdf">PDF</a></li>
+<li>White &amp; Epston (1990). <i>Narrative Means to Therapeutic Ends</i>. Norton. וגם Carr (1998) על עבודתו של White. <a href="https://moodle.brynmawr.edu/pluginfile.php/234878/mod_resource/content/0/Wk%208%20Carr.pdf">PDF</a></li>
+<li>March &amp; Benton (2007). <i>Talking Back to OCD</i>. Guilford. <a href="https://www.cms.guilford.com/excerpts/march3.pdf?t=1">קטע</a></li>
+<li>Barnes &amp; Gold (2012). Promoting healthy behaviors in pediatrics: motivational interviewing. <i>Pediatrics in Review</i>, 33(9), e57. <a href="https://uab.edu/achia/images/HAL_Resources/Selected_Articles/Pediatrics_in_Review-MI_2012.pdf">PDF</a></li>
+<li>Powell, Cooper, Hoffman &amp; Marvin (2014). <i>The Circle of Security Intervention</i>. Guilford. <a href="https://www.guilford.com/books/The-Circle-of-Security-Intervention/Powell-Cooper-Hoffman-Marvin/9781462527830/contents">תוכן</a></li>
+<li>Cohen (2004). Parental belief systems and difficulties in parenting. <i>J Infant Child Adolesc Psychother</i>, 3(2), 252–269. <a href="https://www.tandfonline.com/doi/abs/10.1080/15289160309348464">תקציר</a></li>
+</ul>
+</div></section>
+
+</main>
+
+<style>
+.bar{height:64px;display:flex;align-items:center;justify-content:center;gap:16px;border-top:1px solid var(--line);background:var(--bg)}
+.bar button{font:600 16px Heebo,Arial,sans-serif;min-height:44px;padding:0 18px;border:0;border-radius:12px;background:var(--panel);color:var(--ink);cursor:pointer}
+.bar button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.bar button:disabled{opacity:.35;cursor:default}
+#n{min-width:80px;text-align:center;color:var(--mute);font-size:15px}
+</style>
+<nav class="bar" aria-label="ניווט בין שקופיות">
+<button id="prev" type="button">→ הקודמת</button>
+<span id="n">1 מתוך 10</span>
+<button id="next" type="button">הבאה ←</button>
+</nav>
+
+<script>
+{
+const deck=document.getElementById('deck'),slides=[...deck.querySelectorAll('.slide')],n=document.getElementById('n'),prev=document.getElementById('prev'),next=document.getElementById('next');
+let i=0;
+const show=k=>{i=Math.max(0,Math.min(slides.length-1,k));slides[i].scrollIntoView({inline:'start',block:'nearest'})};
+const mark=()=>{n.textContent=(i+1)+' מתוך '+slides.length;prev.disabled=i===0;next.disabled=i===slides.length-1};
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){i=slides.indexOf(e.target);mark()}},{root:deck,threshold:.6});
+slides.forEach(s=>io.observe(s));
+prev.addEventListener('click',()=>show(i-1));
+next.addEventListener('click',()=>show(i+1));
+document.addEventListener('keydown',e=>{
+if(e.key==='ArrowLeft'||e.key==='PageDown'||e.key===' '){e.preventDefault();show(i+1)}
+else if(e.key==='ArrowRight'||e.key==='PageUp'){e.preventDefault();show(i-1)}
+else if(e.key==='Home'){show(0)}else if(e.key==='End'){show(slides.length-1)}
+});
+mark();
+}
+</script>
+</body>
+</html>
